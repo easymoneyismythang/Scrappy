@@ -49,5 +49,5 @@ supported level means only that the minimum-SDK requirement passes; installation
 camera behavior and live AI still need separate acceptance. Omitting the option
 performs the existing APK checks without claiming device compatibility.
 
-Current version: 4.9.7 — dark ScrapRight-style UI redesign (Prices / Scan / Yards / More tabs, real Covington yards, Georgia index prices).
-versionCode `56`
+Current version: 4.9.8 — adds Sure Power Inc (Jackson, GA) to the Yards tab; dark ScrapRight-style UI redesign (Prices / Scan / Yards / More tabs, real Georgia yards, Georgia index prices).
+versionCode `57`

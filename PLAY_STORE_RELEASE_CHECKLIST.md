@@ -35,4 +35,4 @@ New Android phone apps and updates must target Android 16 / API 36. Scrappy does
 
 No signed AAB, physical-device acceptance result, Play Console form submission, or Google approval is claimed by this source package.
 
-Current version: 4.9.7 — dark ScrapRight-style UI redesign (Prices / Scan / Yards / More tabs, real Covington yards, Georgia index prices).
+Current version: 4.9.8 — adds Sure Power Inc (Jackson, GA) to the Yards tab; dark ScrapRight-style UI redesign (Prices / Scan / Yards / More tabs, real Georgia yards, Georgia index prices).

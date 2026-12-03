@@ -30,5 +30,5 @@ For Google Play, use Android Studio → Build → Generate Signed App Bundle or 
 
 Never commit upload signing keys/passwords, Gemini keys, backend secrets, `keystore.properties`, or `scrappy-release.properties`. Complete `PLAY_STORE_RELEASE_CHECKLIST.md` before publication.
 
-Current version: 4.9.7 — dark ScrapRight-style UI redesign (Prices / Scan / Yards / More tabs, real Covington yards, Georgia index prices).
-versionCode `56`
+Current version: 4.9.8 — adds Sure Power Inc (Jackson, GA) to the Yards tab; dark ScrapRight-style UI redesign (Prices / Scan / Yards / More tabs, real Georgia yards, Georgia index prices).
+versionCode `57`
