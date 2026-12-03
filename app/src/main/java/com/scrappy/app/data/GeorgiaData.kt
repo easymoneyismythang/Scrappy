@@ -3,7 +3,7 @@ package com.scrappy.app.data
 import java.util.Calendar
 
 /**
- * Real Georgia scrap figures and real Covington, GA yards.
+ * Real Georgia scrap figures and real Georgia yards.
  *
  * Prices come from the Covington take-in sheet state (Nov 26, 2026) and are
  * index guidance only — never a guaranteed payout. No price or percentage
@@ -105,6 +105,12 @@ object RealYards {
             "770-385-0087",
             "Mon–Fri 8:00 AM–5:15 PM, Sat hours not published — call first",
             saturdayUnknown = true
+        ),
+        RealYard(
+            "Sure Power Inc",
+            "195D Four Points Rd, Jackson, GA 30233",
+            "770-775-5303",
+            "Mon–Fri 8:00 AM–5:00 PM, Sat 8:00 AM–3:00 PM, Sun closed"
         )
     )
 
