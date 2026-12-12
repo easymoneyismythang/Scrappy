@@ -49,9 +49,8 @@ export async function gemini(jpeg,{key,model,fetchImpl=fetch,signal}) {
       generationConfig:{responseMimeType:'application/json',responseJsonSchema:schema,maxOutputTokens:2048,temperature:0}})
   });
   if(!response.ok) {
-    // Log only the provider status code (never the key, photo, or error body)
-    // so Render logs can tell a bad key (400/403) from a wrong model (404)
-    // from quota (429) from a provider outage (5xx).
+    // Log only the status and model so provider failures are diagnosable
+    // from server logs; never log the key, photo, or error body.
     console.error(`Gemini provider error: HTTP ${response.status} model=${model}`);
     // Error bodies are never displayed or retained. Explicitly cancel them so
     // repeated provider failures do not leave unread HTTP streams open.
@@ -94,7 +93,63 @@ function receivePhoto(req,length,timeoutMs) {
   });
 }
 
-export function createServer({analyze,budget,clock=()=>Date.now(),perMinute=4,maxConcurrent=2,analysisTimeoutMs=30_000,uploadTimeoutMs=15_000}) {
+// --- Metal news -----------------------------------------------------------
+// Server-side Google News RSS so the app needs no API key and one cached
+// fetch serves every install. Headlines only; links open in the browser.
+const NEWS_URL='https://news.google.com/rss/search?q=copper%20scrap%20metal%20prices&hl=en-US&gl=US&ceid=US:en';
+const NEWS_CACHE_MS=30*60_000;
+
+function decodeXml(text) {
+  return text
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')
+    .replace(/&lt;/g,'<').replace(/&gt;/g,'>')
+    .replace(/&quot;/g,'"').replace(/&apos;/g,"'")
+    .replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-fA-F]+);/g,(_,n)=>String.fromCodePoint(parseInt(n,16)))
+    .replace(/&amp;/g,'&')
+    .trim();
+}
+
+export function parseNewsRss(xml,limit=8) {
+  const items=[];
+  for(const block of xml.match(/<item>[\s\S]*?<\/item>/g) ?? []) {
+    const pick=tag=> {
+      const m=block.match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`));
+      return m ? decodeXml(m[1]) : '';
+    };
+    let title=pick('title');const link=pick('link');
+    const source=pick('source');const published=pick('pubDate');
+    if(!title || !/^https?:\/\//.test(link))continue;
+    // Google appends " - Source Name" to every headline; drop the repeat.
+    if(source && title.endsWith(` - ${source}`))title=title.slice(0,-(source.length+3)).trim();
+    items.push({title,link,source,published});
+    if(items.length>=limit)break;
+  }
+  return items;
+}
+
+let newsCache=null; // {items, fetchedAt, at}
+export async function fetchNews({fetchImpl=fetch,clock=()=>Date.now()}={}) {
+  const now=clock();
+  if(newsCache && now-newsCache.at<NEWS_CACHE_MS)return newsCache;
+  try {
+    const response=await fetchImpl(NEWS_URL,{
+      headers:{'User-Agent':'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36',
+        'Accept':'application/rss+xml, application/xml, text/xml'},
+      signal:AbortSignal.timeout(10_000)
+    });
+    if(!response.ok)throw Error(`News HTTP ${response.status}`);
+    const items=parseNewsRss(await response.text());
+    if(items.length===0)throw Error('News feed empty');
+    newsCache={items,fetchedAt:new Date(now).toISOString(),at:now};
+    return newsCache;
+  } catch(error) {
+    if(newsCache)return newsCache; // Stale headlines beat none.
+    throw error;
+  }
+}
+
+export function createServer({analyze,budget,clock=()=>Date.now(),perMinute=4,maxConcurrent=2,analysisTimeoutMs=30_000,uploadTimeoutMs=15_000,news=()=>fetchNews({clock})}) {
   if(typeof analyze!=='function' || typeof budget?.consume!=='function')throw Error('Service configuration required');
   if(!Number.isInteger(perMinute) || perMinute<1 || !Number.isInteger(maxConcurrent) || maxConcurrent<1)
     throw Error('Request limits must be positive integers');
@@ -116,6 +171,12 @@ export function createServer({analyze,budget,clock=()=>Date.now(),perMinute=4,ma
   };
   const server=http.createServer(async(req,res)=> {
     if(req.url==='/health' && req.method==='GET')return reply(res,200,{status:'ok'});
+    if(req.url==='/v1/news' && req.method==='GET') {
+      try {
+        const {items,fetchedAt}=await news();
+        return reply(res,200,{items,fetchedAt});
+      } catch { return reply(res,502,{error:'News unavailable'}); }
+    }
     if(req.url!=='/v1/identify' || req.method!=='POST')return reply(res,404,{error:'Not found'});
     if(req.headers['content-type']!=='image/jpeg')return reply(res,415,{error:'JPEG required'});
     const length=Number(req.headers['content-length']);
