@@ -49,6 +49,10 @@ export async function gemini(jpeg,{key,model,fetchImpl=fetch,signal}) {
       generationConfig:{responseMimeType:'application/json',responseJsonSchema:schema,maxOutputTokens:2048,temperature:0}})
   });
   if(!response.ok) {
+    // Log only the provider status code (never the key, photo, or error body)
+    // so Render logs can tell a bad key (400/403) from a wrong model (404)
+    // from quota (429) from a provider outage (5xx).
+    console.error(`Gemini provider error: HTTP ${response.status} model=${model}`);
     // Error bodies are never displayed or retained. Explicitly cancel them so
     // repeated provider failures do not leave unread HTTP streams open.
     try { await response.body?.cancel(); } catch { /* Preserve the public error. */ }
