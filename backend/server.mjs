@@ -96,7 +96,7 @@ function receivePhoto(req,length,timeoutMs) {
 // --- Metal news -----------------------------------------------------------
 // Server-side Google News RSS so the app needs no API key and one cached
 // fetch serves every install. Headlines only; links open in the browser.
-const NEWS_URL='https://news.google.com/rss/search?q=copper%20scrap%20metal%20prices&hl=en-US&gl=US&ceid=US:en';
+const NEWS_URL='https://news.google.com/rss/search?q=copper%20scrap%20metal%20prices%20when%3A14d&hl=en-US&gl=US&ceid=US:en';
 const NEWS_CACHE_MS=30*60_000;
 
 function decodeXml(text) {
