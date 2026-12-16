@@ -68,7 +68,7 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:1.4.1")
     implementation("androidx.camera:camera-view:1.4.1")
     implementation("com.google.android.gms:play-services-ads:24.9.0")
-    implementation("com.google.guava:listenablefuture:1.0")
+    implementation("com.google.guava:guava:32.1.2-android")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
     androidTestImplementation("androidx.test:runner:1.6.2")
