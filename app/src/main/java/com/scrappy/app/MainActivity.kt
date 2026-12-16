@@ -204,7 +204,7 @@ class MainActivity : AppCompatActivity() {
         rows.forEach{cat->
             val r=LinearLayout(this).apply{orientation=LinearLayout.HORIZONTAL;gravity=Gravity.CENTER_VERTICAL;setPadding(0,14,0,14)}
             val thumb=ImageView(this).apply{setImageResource(cat.thumb);scaleType=ImageView.ScaleType.CENTER_CROP;contentDescription=cat.name}
-            r.addView(thumb,LinearLayout.LayoutParams(ScrappyTheme.dp(this,56f),ScrappyTheme.dp(this,56f)).apply{rightMargin=ScrappyTheme.dp(this,16f)})
+            r.addView(thumb,LinearLayout.LayoutParams(ScrappyTheme.dp(this,56f),ScrappyTheme.dp(this,56f)).apply{rightMargin=ScrappyTheme.dp(this@MainActivity,16f)})
             val name=TextView(this).apply{text=cat.name;textSize=16f;setTextColor(ScrappyTheme.WHITE)}
             r.addView(name,LinearLayout.LayoutParams(0,-2,1f))
             val price=TextView(this).apply{text=cat.priceLabel;textSize=15f;typeface=Typeface.DEFAULT_BOLD;setTextColor(ScrappyTheme.MINT);gravity=Gravity.END}
@@ -252,7 +252,7 @@ class MainActivity : AppCompatActivity() {
             val card=ScrappyTheme.cardLayout(this);l.addView(card)
             val r=LinearLayout(this).apply{orientation=LinearLayout.HORIZONTAL;gravity=Gravity.CENTER_VERTICAL}
             val thumb=ImageView(this).apply{setImageResource(item.thumb);scaleType=ImageView.ScaleType.CENTER_CROP;contentDescription=item.name}
-            r.addView(thumb,LinearLayout.LayoutParams(ScrappyTheme.dp(this,56f),ScrappyTheme.dp(this,56f)).apply{rightMargin=ScrappyTheme.dp(this,16f)})
+            r.addView(thumb,LinearLayout.LayoutParams(ScrappyTheme.dp(this,56f),ScrappyTheme.dp(this,56f)).apply{rightMargin=ScrappyTheme.dp(this@MainActivity,16f)})
             val name=TextView(this).apply{text=item.name;textSize=17f;typeface=Typeface.DEFAULT_BOLD;setTextColor(ScrappyTheme.WHITE)}
             r.addView(name,LinearLayout.LayoutParams(0,-2,1f))
             val whole=TextView(this).apply{text="Whole ${money(item.wholeValue(item.typicalWeightLb))}\nSeparated ${money(item.separatedValue(item.typicalWeightLb))}";textSize=13f;setTextColor(ScrappyTheme.MUTED);gravity=Gravity.END}
