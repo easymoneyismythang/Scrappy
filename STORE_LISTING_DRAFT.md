@@ -30,4 +30,4 @@ Improved yard-price safety and quote separation, hardened camera/AI release conf
 - Public privacy-policy URL.
 - Support email and optional support website.
 
-Current version: 4.9.8 — adds Sure Power Inc (Jackson, GA) to the Yards tab; dark ScrapRight-style UI redesign (Prices / Scan / Yards / More tabs, real Georgia yards, Georgia index prices).
+Current version: 4.9.9 — adds the AdMob banner ad on the Prices screen and makes Sure Power Inc (Jackson, GA) the featured yard; dark ScrapRight-style UI redesign (Prices / Scan / Yards / More tabs, real Georgia yards, Georgia index prices).

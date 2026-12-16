@@ -33,4 +33,4 @@ Still required: Android verification as detailed in IMPLEMENTATION_STATUS.md; ph
 
 For installation and safe data transfer, read INSTALL_TEST_BUILD.md. Preview starts with separate local storage and does not replace the older app.
 
-Current version: 4.9.8 — adds Sure Power Inc (Jackson, GA) to the Yards tab; dark ScrapRight-style UI redesign (Prices / Scan / Yards / More tabs, real Georgia yards, Georgia index prices).
+Current version: 4.9.9 — adds the AdMob banner ad on the Prices screen and makes Sure Power Inc (Jackson, GA) the featured yard; dark ScrapRight-style UI redesign (Prices / Scan / Yards / More tabs, real Georgia yards, Georgia index prices).

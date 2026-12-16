@@ -10,8 +10,8 @@ android {
         manifestPlaceholders["scrappyLabel"] = "Scrappy"
         minSdk = 26
         targetSdk = 36
-        versionCode = 57
-        versionName = "4.9.8"
+        versionCode = 58
+        versionName = "4.9.9"
         val aiEndpoint=providers.gradleProperty("scrappyAiEndpoint").orElse("").get()
         buildConfigField("String", "AI_ENDPOINT", "\"" + aiEndpoint.replace("\\", "\\\\").replace("\"", "\\\"") + "\"")
         val aiPrivacyUrl=providers.gradleProperty("scrappyAiPrivacyUrl").orElse("").get()
@@ -67,6 +67,7 @@ dependencies {
     implementation("androidx.camera:camera-camera2:1.4.1")
     implementation("androidx.camera:camera-lifecycle:1.4.1")
     implementation("androidx.camera:camera-view:1.4.1")
+    implementation("com.google.android.gms:play-services-ads:25.5.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
     androidTestImplementation("androidx.test:runner:1.6.2")

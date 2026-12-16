@@ -405,6 +405,10 @@ class CameraActivity : AppCompatActivity() {
             openExternal(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode(RealYards.closest.address))))
         }
         l.addView(directions, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 12 })
+        val itemValues = ScrappyTheme.darkButton(this, "What's it worth — whole vs separated?") {
+            startActivity(Intent(this, MainActivity::class.java).putExtra("open_item_values", true))
+        }
+        l.addView(itemValues, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 12 })
         val again = ScrappyTheme.darkButton(this, "Scan another item") { showCamera() }
         l.addView(again, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = 12 })
         val home = ScrappyTheme.darkButton(this, "Back to Prices") { finish() }

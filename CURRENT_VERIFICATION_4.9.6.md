@@ -32,4 +32,4 @@ AI_ENDPOINT and AI_PRIVACY_URL remain empty in this Preview. No live Gemini requ
 
 Current evidence: verification/permission-build-2026-10-16/ and verification/permission-recovery-2026-10-16/. See ANDROID_PERMISSION_BUILD_2026-10-16.md for APK hash and phone acceptance steps.
 
-Current version: 4.9.8 — adds Sure Power Inc (Jackson, GA) to the Yards tab; dark ScrapRight-style UI redesign (Prices / Scan / Yards / More tabs, real Georgia yards, Georgia index prices).
+Current version: 4.9.9 — adds the AdMob banner ad on the Prices screen and makes Sure Power Inc (Jackson, GA) the featured yard; dark ScrapRight-style UI redesign (Prices / Scan / Yards / More tabs, real Georgia yards, Georgia index prices).

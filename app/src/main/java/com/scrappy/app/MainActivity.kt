@@ -7,8 +7,13 @@ import com.scrappy.app.data.PriceQuote
 import com.scrappy.app.data.PriceQuotes
 import com.scrappy.app.data.DailyVerse
 import com.scrappy.app.data.WeatherService
+import com.scrappy.app.data.NewsService
 import com.scrappy.app.data.GeorgiaPrices
 import com.scrappy.app.data.RealYards
+import com.scrappy.app.data.MetalGuide
+import com.scrappy.app.data.MetalCategory
+import com.scrappy.app.data.ItemValues
+import com.scrappy.app.data.ScrapItem
 import android.graphics.Typeface
 import android.os.Handler
 import android.os.Looper
@@ -16,12 +21,17 @@ import java.util.concurrent.Executors
 import android.net.Uri
 import android.os.Bundle
 import android.text.InputType
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import com.scrappy.app.data.Prefs
 import com.scrappy.app.data.ScrappyRepository
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.MobileAds
 import java.text.DateFormat
 import java.util.*
 
@@ -34,23 +44,31 @@ class MainActivity : AppCompatActivity() {
     private var weatherInFlight: TextView?=null
     private var priceFilter: String="All"
     private var priceListBox: LinearLayout?=null
+    private var newsBox: LinearLayout?=null
     private var chipRow: LinearLayout?=null
+    private var adView: AdView?=null
+    // AdMob banner: the real "Scrappy Banner" unit in release builds, Google's
+    // test banner in debug builds so test installs never generate invalid clicks.
+    private val realBannerAdUnitId = "ca-app-pub-2632478130899233/2659172409"
+    private val testBannerAdUnitId = "ca-app-pub-3940256099942544/6300978111"
     private val quoteTick = object : Runnable {
         override fun run() {
             refreshQuote()
             handler.postDelayed(this, 60_000)
         }
     }
-    override fun onResume(){super.onResume();refreshQuote();handler.post(quoteTick)}
-    override fun onPause(){handler.removeCallbacks(quoteTick);super.onPause()}
-    override fun onDestroy(){handler.removeCallbacksAndMessages(null);worker.shutdownNow();super.onDestroy()}
+    override fun onResume(){super.onResume();refreshQuote();handler.post(quoteTick);adView?.resume()}
+    override fun onPause(){adView?.pause();handler.removeCallbacks(quoteTick);super.onPause()}
+    override fun onDestroy(){adView?.destroy();handler.removeCallbacksAndMessages(null);worker.shutdownNow();super.onDestroy()}
     private fun refreshQuote(){val v=DailyVerse.forDate();homeQuote?.text="Daily encouragement\n\n“${v.words}”\n— ${v.reference} (KJV)"}
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState); prefs=Prefs(this)
+        MobileAds.initialize(this)
         when {
             intent.getBooleanExtra("open_identifier",false) -> showIdentifierHelper()
             intent.getBooleanExtra("open_yards",false) -> showRealYards()
             intent.getBooleanExtra("open_more",false) -> showMore()
+            intent.getBooleanExtra("open_item_values",false) -> showItemValues()
             else -> showHome()
         }
     }
@@ -78,11 +96,25 @@ class MainActivity : AppCompatActivity() {
     }
     private fun money(v:Double)=String.format(Locale.US,"$%.2f",v)
 
-    private fun tabbed(content: View, selected: Tab): View {
+    private fun tabbed(content: View, selected: Tab, banner: View? = null): View {
         val wrap=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setBackgroundColor(ScrappyTheme.BG)}
         wrap.addView(content,LinearLayout.LayoutParams(-1,0,1f))
+        if (banner != null) wrap.addView(banner,LinearLayout.LayoutParams(-1,-2))
         wrap.addView(tabBar(this,selected){openTab(it)})
         return wrap
+    }
+
+    /** Banner ad pinned above the tab bar on the Prices screen. Rebuilds the ad each time the home screen is shown. */
+    private fun createBannerAd(): AdView {
+        adView?.destroy()
+        val view=AdView(this).apply{
+            setAdSize(AdSize.BANNER)
+            adUnitId=if (BuildConfig.DEBUG) testBannerAdUnitId else realBannerAdUnitId
+            layoutParams=LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,LinearLayout.LayoutParams.WRAP_CONTENT)
+            loadAd(AdRequest.Builder().build())
+        }
+        adView=view
+        return view
     }
     private fun openTab(tab: Tab) {
         when(tab){
@@ -93,13 +125,13 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun showHome(){
-        priceFilter="All"
+    private fun showHome(keepFilter:Boolean=false){
+        if(!keepFilter) priceFilter="All"
         val sv=ScrollView(this).apply{setBackgroundColor(ScrappyTheme.BG)}
         val l=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setPadding(28,36,28,28)}
         sv.addView(l)
         serif(l,"SCRAPPY",30f)
-        muted(l,"Turn scrap into tomorrow · v${BuildConfig.VERSION_NAME}",14f)
+        muted(l,"Know your scrap · v${BuildConfig.VERSION_NAME}",14f)
         val verseCard=ScrappyTheme.cardLayout(this);l.addView(verseCard)
         homeQuote=TextView(this).apply{textSize=17f;setTextColor(ScrappyTheme.WHITE)};verseCard.addView(homeQuote);refreshQuote()
         val weatherCard=ScrappyTheme.cardLayout(this);l.addView(weatherCard)
@@ -122,9 +154,11 @@ class MainActivity : AppCompatActivity() {
         categoryCard(catRow,"Brass","Steady value")
         categoryCard(catRow,"Steel","Consistent value")
         categoryCard(catRow,"Stainless","Check grades")
+        categoryCard(catRow,"Other","Motors, batteries & more")
         val priceCard=ScrappyTheme.cardLayout(this);l.addView(priceCard)
         priceListBox=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL};priceCard.addView(priceListBox)
         renderPriceRows()
+        mintBtn(l,"🔧 What's it worth — whole vs separated?"){showItemValues()}
         val best=ScrappyTheme.cardLayout(this)
         val yard=RealYards.closest
         best.addView(TextView(this).apply{text="Closest yard";textSize=13f;setTextColor(ScrappyTheme.MINT)})
@@ -132,8 +166,14 @@ class MainActivity : AppCompatActivity() {
         best.addView(TextView(this).apply{text="${yard.address}\n${yard.hours}\n${RealYards.statusAt(yard)}";textSize=14f;setTextColor(ScrappyTheme.MUTED)})
         best.setOnClickListener{showRealYards()}
         l.addView(best)
+        val newsCard=ScrappyTheme.cardLayout(this);l.addView(newsCard)
+        newsCard.addView(TextView(this).apply{text="📰 Metal news — prices up or down?";textSize=17f;typeface=Typeface.DEFAULT_BOLD;setTextColor(ScrappyTheme.WHITE);setPadding(0,0,0,6)})
+        newsCard.addView(TextView(this).apply{text=GeorgiaPrices.copperTrendLine();textSize=14f;setTextColor(ScrappyTheme.MINT);setPadding(0,0,0,8)})
+        newsBox=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL};newsCard.addView(newsBox)
+        newsBox?.addView(TextView(this).apply{text="Loading metal news…";textSize=14f;setTextColor(ScrappyTheme.MUTED)})
+        loadNews()
         muted(l,GeorgiaPrices.sourceLine,13f)
-        setContentView(tabbed(sv,Tab.PRICES))
+        setContentView(tabbed(sv,Tab.PRICES,createBannerAd()))
     }
 
     private fun categoryCard(parent: LinearLayout, name: String, note: String) {
@@ -151,7 +191,7 @@ class MainActivity : AppCompatActivity() {
     private fun renderChips(){
         val row=chipRow ?: return
         row.removeAllViews()
-        listOf("All","Copper","Aluminum","Brass","Steel","Stainless").forEach{label->
+        MetalGuide.families.forEach{label->
             val chip=ScrappyTheme.chipButton(this,label,label==priceFilter){priceFilter=label;renderChips();renderPriceRows()}
             row.addView(chip,LinearLayout.LayoutParams(-2,-2).apply{rightMargin=10})
         }
@@ -160,22 +200,20 @@ class MainActivity : AppCompatActivity() {
     private fun renderPriceRows(){
         val box=priceListBox ?: return
         box.removeAllViews()
-        val rows=if(priceFilter=="All") GeorgiaPrices.rows else GeorgiaPrices.rows.filter{it.category==priceFilter}
-        if(rows.isEmpty()){
-            text(box,"No Georgia index price for $priceFilter in the latest sheet. Ask the yard, or add your own quote in the Scrap Price Guide.",15f)
-        } else {
-            rows.forEach{row->
-                val r=LinearLayout(this).apply{orientation=LinearLayout.HORIZONTAL;setPadding(0,14,0,14)}
-                val name=TextView(this).apply{text=row.grade;textSize=16f;setTextColor(ScrappyTheme.WHITE)}
-                r.addView(name,LinearLayout.LayoutParams(0,-2,1f))
-                val price=TextView(this).apply{text=money(row.pricePerLb)+"/lb";textSize=16f;typeface=Typeface.DEFAULT_BOLD;setTextColor(ScrappyTheme.MINT)}
-                r.addView(price)
-                val repoMetal=ScrappyRepository.metals.firstOrNull{it.name==row.grade}
-                if(repoMetal!=null) r.setOnClickListener{showMetal(repoMetal.name)}
-                box.addView(r)
-                box.addView(View(this).apply{setBackgroundColor(ScrappyTheme.LINE);layoutParams=LinearLayout.LayoutParams(-1,2)})
-            }
+        val rows=MetalGuide.byFamily(priceFilter)
+        rows.forEach{cat->
+            val r=LinearLayout(this).apply{orientation=LinearLayout.HORIZONTAL;gravity=Gravity.CENTER_VERTICAL;setPadding(0,14,0,14)}
+            val thumb=ImageView(this).apply{setImageResource(cat.thumb);scaleType=ImageView.ScaleType.CENTER_CROP;contentDescription=cat.name}
+            r.addView(thumb,LinearLayout.LayoutParams(ScrappyTheme.dp(this,56f),ScrappyTheme.dp(this,56f)).apply{rightMargin=ScrappyTheme.dp(this,16f)})
+            val name=TextView(this).apply{text=cat.name;textSize=16f;setTextColor(ScrappyTheme.WHITE)}
+            r.addView(name,LinearLayout.LayoutParams(0,-2,1f))
+            val price=TextView(this).apply{text=cat.priceLabel;textSize=15f;typeface=Typeface.DEFAULT_BOLD;setTextColor(ScrappyTheme.MINT);gravity=Gravity.END}
+            r.addView(price)
+            r.setOnClickListener{showCategoryDetail(cat)}
+            box.addView(r)
+            box.addView(View(this).apply{setBackgroundColor(ScrappyTheme.LINE);layoutParams=LinearLayout.LayoutParams(-1,2)})
         }
+        muted(box,"Tap a metal for what qualifies, magnet and spark tests, and sorting tips.",13f)
         val quotes=prefs.priceQuotes()
         val shown=if(priceFilter=="All") quotes else quotes.filter{GeorgiaPrices.categoryOf(it.metal)==priceFilter}
         if(shown.isNotEmpty()){
@@ -185,6 +223,90 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
+    private fun detailLine(l:LinearLayout,label:String,value:String){
+        val card=ScrappyTheme.cardLayout(this);l.addView(card)
+        card.addView(TextView(this).apply{text=label;textSize=13f;typeface=Typeface.DEFAULT_BOLD;setTextColor(ScrappyTheme.MINT)})
+        card.addView(TextView(this).apply{text=value;textSize=16f;setTextColor(ScrappyTheme.WHITE)})
+    }
+
+    private fun showCategoryDetail(cat:MetalCategory){
+        val sv=root(cat.name);val l=body(sv)
+        val img=ImageView(this).apply{setImageResource(cat.thumb);scaleType=ImageView.ScaleType.CENTER_CROP;contentDescription=cat.name}
+        l.addView(img,LinearLayout.LayoutParams(-1,ScrappyTheme.dp(this,220f)).apply{bottomMargin=12})
+        val priceCard=ScrappyTheme.cardLayout(this);l.addView(priceCard)
+        priceCard.addView(TextView(this).apply{text=cat.priceLabel;textSize=24f;typeface=Typeface.DEFAULT_BOLD;setTextColor(ScrappyTheme.MINT)})
+        priceCard.addView(TextView(this).apply{text="Source: ${cat.source} · ${cat.priceDate}\nIndex guidance — confirm with the yard.";textSize=13f;setTextColor(ScrappyTheme.MUTED)})
+        detailLine(l,"What it is",cat.description)
+        detailLine(l,"🧲 Magnetic?",cat.magnetic)
+        detailLine(l,"✨ Spark test",cat.spark)
+        detailLine(l,"💡 Tip",cat.tip)
+        button(l,"Back to prices"){showHome(keepFilter=true)}
+        setContentView(tabbed(sv,Tab.PRICES))
+    }
+
+    private fun showItemValues(){
+        val sv=root("What's it worth?");val l=body(sv)
+        text(l,"Pick an item to see what it brings sold whole versus separated into its metals — including how long separating takes and what that works out to per hour.",15f)
+        ItemValues.items.forEach{item->
+            val card=ScrappyTheme.cardLayout(this);l.addView(card)
+            val r=LinearLayout(this).apply{orientation=LinearLayout.HORIZONTAL;gravity=Gravity.CENTER_VERTICAL}
+            val thumb=ImageView(this).apply{setImageResource(item.thumb);scaleType=ImageView.ScaleType.CENTER_CROP;contentDescription=item.name}
+            r.addView(thumb,LinearLayout.LayoutParams(ScrappyTheme.dp(this,56f),ScrappyTheme.dp(this,56f)).apply{rightMargin=ScrappyTheme.dp(this,16f)})
+            val name=TextView(this).apply{text=item.name;textSize=17f;typeface=Typeface.DEFAULT_BOLD;setTextColor(ScrappyTheme.WHITE)}
+            r.addView(name,LinearLayout.LayoutParams(0,-2,1f))
+            val whole=TextView(this).apply{text="Whole ${money(item.wholeValue(item.typicalWeightLb))}\nSeparated ${money(item.separatedValue(item.typicalWeightLb))}";textSize=13f;setTextColor(ScrappyTheme.MUTED);gravity=Gravity.END}
+            r.addView(whole)
+            card.addView(r)
+            card.setOnClickListener{showItemDetail(item)}
+        }
+        muted(l,"Typical weights and metal content — every unit varies. Values use the category prices on the Prices screen, with their sources and dates.",13f)
+        button(l,"Back to prices"){showHome(keepFilter=true)}
+        setContentView(tabbed(sv,Tab.PRICES))
+    }
+
+    private fun showItemDetail(item:ScrapItem){
+        val sv=root(item.name);val l=body(sv)
+        val img=ImageView(this).apply{setImageResource(item.thumb);scaleType=ImageView.ScaleType.CENTER_CROP;contentDescription=item.name}
+        l.addView(img,LinearLayout.LayoutParams(-1,ScrappyTheme.dp(this,200f)).apply{bottomMargin=12})
+        text(l,"Weight of your item (lb) — typical is ${trimNum(item.typicalWeightLb)} lb",15f)
+        val weightField=number("Weight (lb)").apply{setText(trimNum(item.typicalWeightLb))};l.addView(weightField)
+        text(l,"Minutes to separate it — typical is about ${item.processMinutes} min",15f)
+        val minutesField=number("Minutes to separate").apply{setText(item.processMinutes.toString())};l.addView(minutesField)
+        val out=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL};l.addView(out)
+        fun render(){
+            val weight=valid(weightField,"Weight") ?: return
+            val minutes=valid(minutesField,"Minutes",max=100_000.0) ?: return
+            out.removeAllViews()
+            val whole=item.wholeValue(weight)
+            val separated=item.separatedValue(weight)
+            val extra=separated-whole
+            val scale=if(item.typicalWeightLb>0) weight/item.typicalWeightLb else 1.0
+            detailLine(out,"Sold whole (${item.wholeLabel})","${money(whole)}  (${money(item.wholePricePerLb)}/lb × ${trimNum(weight)} lb)")
+            val partsText=item.parts.joinToString("\n"){part->
+                val partWeight=part.weightLb*scale
+                val partPrice=MetalGuide.priceOf(part.categoryName) ?: 0.0
+                "• ${part.label}: ${trimNum(partWeight)} lb × ${money(partPrice)}/lb (${part.categoryName}) = ${money(partWeight*partPrice)}"
+            }
+            detailLine(out,"Separated into metals",partsText)
+            detailLine(out,"Gross total separated (the max)",money(separated))
+            if(extra>0){
+                val perHour=if(minutes>0) extra/(minutes/60.0) else 0.0
+                detailLine(out,"Extra from separating","${money(extra)} more than whole\nAbout ${trimNum(minutes)} min of work = ${money(perHour)}/hour for your time")
+            } else {
+                detailLine(out,"Extra from separating","Separating pays ${money(-extra)} LESS than selling whole — sell this one whole.")
+            }
+            detailLine(out,"How the job goes",item.effortNote)
+            muted(out,"Estimates: typical weight and metal content vary by unit. Prices are the category prices on the Prices screen — index guidance, confirm with the yard.",13f)
+        }
+        mintBtn(l,"Recalculate"){render()}
+        render()
+        button(l,"Back to item list"){showItemValues()}
+        setContentView(tabbed(sv,Tab.PRICES))
+    }
+
+    private fun trimNum(v:Double):String=
+        if(v==v.toLong().toDouble()) v.toLong().toString() else String.format(Locale.US,"%.1f",v)
 
     private fun showRealYards(){
         val sv=root("Nearby scrap yards");val l=body(sv)
@@ -207,8 +329,33 @@ class MainActivity : AppCompatActivity() {
 
     private fun showMore(){
         val sv=root("More tools");val l=body(sv)
-        button(l,"🧭 Identification Helper"){showIdentifierHelper()};button(l,"💰 Scrap Price Guide"){showPrices()};button(l,"📈 Price History"){showHistory()};button(l,"⚙ Motor Value Calculator"){showMotor()};button(l,"🧮 Load Value Calculator"){showLoadValue()};button(l,"🚚 Mixed Loads, Trips & Sales"){startActivity(Intent(this,LedgerActivity::class.java))};button(l,"📊 Earnings & Profit Tools"){startActivity(Intent(this,WorkbenchActivity::class.java))};button(l,"📞 My Scrapyard Contacts"){showContacts()};button(l,"📍 Demo Yard Payout Comparison"){showYards()};button(l,"⭐ Favorite Yards"){showFavorites()};button(l,"🧲 Magnet Test Guide"){showMagnetGuide()};button(l,"📚 Metal Reference Library"){showMetalLibrary()};button(l,"⚙ Settings"){showSettings()};button(l,"🔒 Privacy & Safety"){showPrivacy()}
+        button(l,"🧭 Identification Helper"){showIdentifierHelper()};button(l,"💰 Scrap Price Guide"){showPrices()};button(l,"🔧 What's It Worth — Whole vs Separated"){showItemValues()};button(l,"📈 Price History"){showHistory()};button(l,"⚙ Motor Value Calculator"){showMotor()};button(l,"🧮 Load Value Calculator"){showLoadValue()};button(l,"🚚 Mixed Loads, Trips & Sales"){startActivity(Intent(this,LedgerActivity::class.java))};button(l,"📊 Earnings & Profit Tools"){startActivity(Intent(this,WorkbenchActivity::class.java))};button(l,"📞 My Scrapyard Contacts"){showContacts()};button(l,"📍 Demo Yard Payout Comparison"){showYards()};button(l,"⭐ Favorite Yards"){showFavorites()};button(l,"🧲 Magnet Test Guide"){showMagnetGuide()};button(l,"📚 Metal Reference Library"){showMetalLibrary()};button(l,"⚙ Settings"){showSettings()};button(l,"🔒 Privacy & Safety"){showPrivacy()}
         setContentView(tabbed(sv,Tab.MORE))
+    }
+
+    /** Headlines load off the UI thread, same pattern as refreshWeather(). */
+    private fun loadNews(){
+        val target=newsBox ?: return
+        worker.execute {
+            val outcome=runCatching { NewsService.headlines(BuildConfig.AI_ENDPOINT) }
+            handler.post {
+                if(isDestroyed || isFinishing || newsBox!==target)return@post
+                target.removeAllViews()
+                val headlines=outcome.getOrNull().orEmpty()
+                if(headlines.isEmpty()){
+                    target.addView(TextView(this).apply{text="News unavailable right now — check back later.";textSize=14f;setTextColor(ScrappyTheme.MUTED)})
+                } else {
+                    headlines.forEach{headline->
+                        val meta=listOf(headline.source,NewsService.relativeDate(headline.published)).filter{it.isNotBlank()}.joinToString(" · ")
+                        target.addView(TextView(this).apply{
+                            text=if(meta.isBlank()) headline.title else "${headline.title}\n$meta"
+                            textSize=15f;setTextColor(ScrappyTheme.WHITE);setPadding(0,8,0,8)
+                            setOnClickListener{openExternal(Intent(Intent.ACTION_VIEW,Uri.parse(headline.link)))}
+                        })
+                    }
+                }
+            }
+        }
     }
 
     private fun refreshWeather(){

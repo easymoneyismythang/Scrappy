@@ -49,5 +49,5 @@ supported level means only that the minimum-SDK requirement passes; installation
 camera behavior and live AI still need separate acceptance. Omitting the option
 performs the existing APK checks without claiming device compatibility.
 
-Current version: 4.9.8 — adds Sure Power Inc (Jackson, GA) to the Yards tab; dark ScrapRight-style UI redesign (Prices / Scan / Yards / More tabs, real Georgia yards, Georgia index prices).
-versionCode `57`
+Current version: 4.9.9 — adds the AdMob banner ad on the Prices screen and makes Sure Power Inc (Jackson, GA) the featured yard; dark ScrapRight-style UI redesign (Prices / Scan / Yards / More tabs, real Georgia yards, Georgia index prices).
+versionCode `58`
