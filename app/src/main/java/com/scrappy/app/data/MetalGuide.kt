@@ -162,8 +162,8 @@ object MetalGuide {
             "Cut steel end plates and brackets off the coil. Sell coils whole — separating fins from tube usually pays less than the whole-coil price."
         ),
         MetalCategory(
-            "Yellow Brass", "Brass", "$2.98/lb", 2.98,
-            "$GA_INDEX, yellow brass solids (2 reporting yards)", GA_DATE,
+            "Yellow Brass", "Brass", "$2.03/lb", 2.03,
+            "LB Recycling, Covington — quoted to Matt Dec 17, 2026 (Georgia index ran $2.98, yards pay less)", "Dec 17, 2026",
             R.drawable.metal_brass_yellow,
             "Golden-yellow brass: faucets, valves, fittings, keys, plumbing hardware. Clean solids pay this " +
                 "grade. Steel screws, plastic handles and rubber washers left on get it docked. Brass is heavy " +
@@ -419,6 +419,26 @@ object MetalGuide {
     fun byName(name: String): MetalCategory? = categories.firstOrNull { it.name == name }
 
     fun priceOf(name: String): Double? = byName(name)?.pricePerLb
+
+    /**
+     * YouTube breakdown searches by category name (added 4.9.10 at Matt's
+     * request). Search links instead of single videos so they never go
+     * stale or point at a removed upload. Queries stay on mechanical
+     * teardown and sorting — never acid gold recovery or venting
+     * refrigerant, which the category tips warn against.
+     */
+    val breakdownQueries = mapOf(
+        "Cell Phone Boards" to "scrapping cell phones circuit boards e-waste",
+        "Laptop Motherboards" to "scrapping laptop motherboard e-waste teardown",
+        "Desktop Motherboards" to "scrapping desktop computer motherboard e-waste",
+        "Gold-Fingered RAM" to "scrap RAM gold fingers e-waste sorting",
+        "Clean Gold Fingers" to "trimming gold fingers circuit boards scrap",
+        "Low-Grade Boards" to "sorting low grade circuit boards e-waste scrap",
+        "Electric Motors" to "scrapping electric motor copper windings",
+        "Sealed Units" to "scrapping refrigerator compressor sealed unit copper"
+    )
+
+    fun breakdownQuery(name: String): String? = breakdownQueries[name]
 }
 
 /**
@@ -599,4 +619,21 @@ object ItemValues {
     )
 
     fun byName(name: String): ScrapItem? = items.firstOrNull { it.name == name }
+
+    /** YouTube breakdown searches by item name; see MetalGuide.breakdownQueries. */
+    val breakdownQueries = mapOf(
+        "Alternator" to "scrapping alternator copper windings",
+        "Starter" to "scrapping starter motor copper",
+        "Sealed Unit (fridge compressor)" to "scrapping refrigerator compressor sealed unit copper",
+        "Electric Motor" to "scrapping electric motor copper windings",
+        "Washing Machine Motor" to "scrapping washing machine motor copper",
+        "Refrigerator (whole)" to "how to scrap a refrigerator compressor copper",
+        "Window AC Unit" to "scrapping window air conditioner copper coil",
+        "Central AC Condenser" to "scrapping AC condenser coil copper",
+        "Copper/Brass Radiator" to "scrapping copper brass radiator clean",
+        "Copper/Aluminum Radiator (car)" to "scrapping copper aluminum radiator coil",
+        "Microwave Transformer" to "scrapping microwave transformer copper capacitor safety"
+    )
+
+    fun breakdownQuery(name: String): String? = breakdownQueries[name]
 }

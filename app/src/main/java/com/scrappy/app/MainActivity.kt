@@ -95,6 +95,10 @@ class MainActivity : AppCompatActivity() {
         try { startActivity(intent) } catch (_: ActivityNotFoundException) { info("No app is available to open this action.") }
     }
     private fun money(v:Double)=String.format(Locale.US,"$%.2f",v)
+    private fun breakdownButton(l:LinearLayout,query:String?){
+        if(query==null) return
+        button(l,"▶ Watch breakdowns on YouTube"){openExternal(Intent(Intent.ACTION_VIEW,Uri.parse("https://www.youtube.com/results?search_query="+Uri.encode(query))))}
+    }
 
     private fun tabbed(content: View, selected: Tab, banner: View? = null): View {
         val wrap=LinearLayout(this).apply{orientation=LinearLayout.VERTICAL;setBackgroundColor(ScrappyTheme.BG)}
@@ -241,6 +245,7 @@ class MainActivity : AppCompatActivity() {
         detailLine(l,"🧲 Magnetic?",cat.magnetic)
         detailLine(l,"✨ Spark test",cat.spark)
         detailLine(l,"💡 Tip",cat.tip)
+        breakdownButton(l,MetalGuide.breakdownQuery(cat.name))
         button(l,"Back to prices"){showHome(keepFilter=true)}
         setContentView(tabbed(sv,Tab.PRICES))
     }
@@ -301,6 +306,7 @@ class MainActivity : AppCompatActivity() {
         }
         mintBtn(l,"Recalculate"){render()}
         render()
+        breakdownButton(l,ItemValues.breakdownQuery(item.name))
         button(l,"Back to item list"){showItemValues()}
         setContentView(tabbed(sv,Tab.PRICES))
     }
