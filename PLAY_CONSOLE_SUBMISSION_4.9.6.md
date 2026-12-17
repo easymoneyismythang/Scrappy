@@ -15,4 +15,4 @@
 
 As of October 2026, Android phone submissions must target API 36; this project is configured for API 36. Re-check current Play policy on submission day.
 
-Current version: 4.9.9 — adds the AdMob banner ad on the Prices screen and makes Sure Power Inc (Jackson, GA) the featured yard; dark ScrapRight-style UI redesign (Prices / Scan / Yards / More tabs, real Georgia yards, Georgia index prices).
+Current version: 4.9.10 — fixes the launcher icon (copper robot hand now inside the app, adaptive + round icons) so the home screen no longer shows the default Android robot; includes everything from 4.9.9 (AdMob banner ad on Prices, Sure Power Inc (Jackson, GA) featured yard, aluminum prices, 31 metal categories with pictures (titanium and e-waste board prices added in 4.9.10), whole-vs-separated values, metal news, "Know your scrap" slogan).

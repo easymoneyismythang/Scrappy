@@ -37,7 +37,7 @@ object MetalGuide {
         "from national yard boards — no Georgia index price published. Index guidance — " +
         "confirm with the yard."
 
-    val families = listOf("All", "Copper", "Aluminum", "Brass", "Steel", "Stainless", "Other")
+    val families = listOf("All", "Copper", "Aluminum", "Brass", "Steel", "Stainless", "E-Waste", "Other")
 
     private const val GA_INDEX = "scrapmetalindex.com Georgia page"
     private const val GA_DATE = "Dec 12, 2026"
@@ -304,6 +304,112 @@ object MetalGuide {
             "The steel shell is magnetic; the honeycomb inside is not.",
             "The shell sparks when cut — but cutting one open usually destroys its value. Sell it whole.",
             "Get the serial number off the shell and get quotes from dedicated cat buyers, not the regular yard. Georgia law: paid by check, not cash, and you must show ID and proof it's yours."
+        ),
+        MetalCategory(
+            "Titanium", "Other", "≈$0.35/lb yard · $2–5 specialist", 0.35,
+            "General-yard posted price for analyzed titanium (Rockaway Recycling, NJ, via meltvalue.com); " +
+                "clean identified titanium to specialist buyers runs about $2–5/lb — no Georgia index price",
+            "Dec 14, 2026",
+            R.drawable.metal_titanium,
+            "Light like aluminum but much stronger, dull gray metal from aerospace and medical parts, bike " +
+                "frames, performance exhaust, golf clubs and implants. Most local yards pay very little for " +
+                "it — or won't buy it at all — because they can't verify the grade. Clean, identified pieces " +
+                "(marked grade, like 6Al-4V) are worth far more to a specialist titanium buyer than at a " +
+                "general scrap yard, so the price depends heavily on who you sell it to.",
+            "Not magnetic — a magnet will not stick.",
+            "Bright white sparks when you grind it — much whiter than steel sparks. That white spark shower is the classic titanium tell.",
+            "Call ahead before hauling titanium to a local yard — many won't take it. Keep clean, marked pieces separate and get a specialist quote; that's where the real money is."
+        ),
+        MetalCategory(
+            "Cell Phone Boards", "E-Waste", "$17.00/lb", 17.0,
+            "Boardsort mail-in price list (seller pays shipping); local yards may pay less or not buy boards at all",
+            "Dec 14, 2026",
+            R.drawable.metal_ewaste_cell_boards,
+            "The small, dense circuit board out of a cell phone or smartphone — packed with chips and gold-plated " +
+                "contacts, which is why it pays so much more per pound than bigger boards. Price is for the bare board: " +
+                "remove the battery, screen, case and any steel shields or brackets first. A pound takes a lot of " +
+                "phones, so save them up. Sell boards whole to a mail-in e-waste buyer — do NOT try acid gold recovery " +
+                "at home; the chemicals are toxic and can seriously hurt you.",
+            "Not magnetic — the board itself won't stick to a magnet. Steel shields, screws and brackets on it will.",
+            "Never grind or burn boards — toxic fumes and dust. No spark test for e-waste.",
+            "Pull every battery out before shipping or storing boards — a swollen or punctured lithium battery can catch fire. Tape battery terminals and keep batteries separate."
+        ),
+        MetalCategory(
+            "Laptop Motherboards", "E-Waste", "$6.50/lb", 6.5,
+            "Boardsort mail-in price list (seller pays shipping); local yards may pay less or not buy boards at all",
+            "Dec 14, 2026",
+            R.drawable.metal_ewaste_laptop_board,
+            "The main circuit board out of a laptop. Denser and richer in chips and gold contacts than a desktop " +
+                "board, so it pays more per pound. Remove the battery, hard drive, screen, keyboard, heatsinks, " +
+                "fans and steel brackets — clean bare board is what the price is for. RAM sticks pulled off sell " +
+                "separately as Gold-Fingered RAM. Sell boards whole to a mail-in e-waste buyer — do NOT try acid " +
+                "gold recovery at home; the chemicals are toxic.",
+            "Not magnetic — the board itself won't stick to a magnet. Steel brackets, screws and heatsink hardware will.",
+            "Never grind or burn boards — toxic fumes and dust. No spark test for e-waste.",
+            "Remove the lithium battery first and keep it separate — damaged lithium batteries are a fire risk. Save boards up until shipping is worth it, since mail-in sellers pay the shipping."
+        ),
+        MetalCategory(
+            "Desktop Motherboards", "E-Waste", "≈$1.75–3.65/lb", null,
+            "Rockaway Recycling clean green motherboards $1.75/lb (Dec 15, 2026) to Boardsort mail-in " +
+                "small-socket desktop motherboards $3.65/lb (Dec 14, 2026, seller pays shipping); " +
+                "local yards may pay less or not buy boards at all",
+            "Dec 14–15, 2026",
+            R.drawable.metal_ewaste_desktop_board,
+            "The big main board out of a desktop computer — green board with chip sockets, slots and ports. " +
+                "Where it lands in the range depends on the buyer and the board: clean green boards at a yard " +
+                "that buys e-waste pay the low end, mail-in buyers pay more for small-socket boards. Remove " +
+                "heatsinks, steel brackets, the CMOS battery and add-on cards first; pull RAM sticks to sell " +
+                "separately. Sell boards whole to a mail-in e-waste buyer — do NOT try acid gold recovery at " +
+                "home; the chemicals are toxic.",
+            "Not magnetic — the board itself won't stick to a magnet. Steel brackets, port shields and screws will.",
+            "Never grind or burn boards — toxic fumes and dust. No spark test for e-waste.",
+            "Boards are light for their size — stack and save them until you have enough weight that mail-in shipping doesn't eat the payout."
+        ),
+        MetalCategory(
+            "Gold-Fingered RAM", "E-Waste", "≈$15–45/lb", null,
+            "Rockaway Recycling memory $15.00/lb (Dec 15, 2026) to Boardsort mail-in gold-fingered RAM " +
+                "$45.25/lb (Dec 14, 2026, seller pays shipping); local yards may pay less or not buy it at all",
+            "Dec 14–15, 2026",
+            R.drawable.metal_ewaste_ram,
+            "Computer memory sticks with gold-plated contact fingers along the bottom edge — pulled from " +
+                "desktops, laptops and servers. The gold fingers and chips are the value, and mail-in buyers " +
+                "pay far more than a general yard, which is why the range is so wide. Sticks with silver/tin " +
+                "fingers instead of gold pay much less. Sell sticks whole to a mail-in e-waste buyer — do NOT " +
+                "try acid gold recovery at home; the chemicals are toxic and the gold on a stick is only a " +
+                "thin plating.",
+            "Not magnetic — a magnet will not stick to RAM sticks.",
+            "Never grind or burn RAM — toxic fumes and dust. No spark test for e-waste.",
+            "RAM is light — about 20–30 desktop sticks to a pound — so keep a jar or box going and ship only when the weight makes shipping worth it."
+        ),
+        MetalCategory(
+            "Clean Gold Fingers", "E-Waste", "$65.00/lb", 65.0,
+            "Boardsort mail-in price list, clean gold fingers (seller pays shipping); local yards may pay less or not buy them at all",
+            "Dec 14, 2026",
+            R.drawable.metal_ewaste_gold_fingers,
+            "The gold-plated contact strips trimmed off the edge of circuit boards and RAM — clean, with no " +
+                "board material beyond the finger strip itself. This is the richest e-waste grade by the pound " +
+                "because it's mostly gold-plated contacts, but it takes a huge pile of boards to make a pound " +
+                "of fingers. Most people do better selling boards and RAM whole instead of trimming. Sell whole " +
+                "to a mail-in e-waste buyer — do NOT try acid gold recovery at home; the chemicals are toxic.",
+            "Not magnetic — a magnet will not stick.",
+            "Never grind or burn gold fingers — toxic fumes and dust. No spark test for e-waste.",
+            "Only trim fingers if a buyer will actually pay the clean-finger price for your amount — trimming drops the value of the board they came off of."
+        ),
+        MetalCategory(
+            "Low-Grade Boards", "E-Waste", "≈$0.10–0.65/lb", null,
+            "Rockaway Recycling low-grade boards $0.10/lb (Dec 15, 2026) to Boardsort mail-in low-grade " +
+                "up to $0.65/lb (Dec 14, 2026, seller pays shipping); local yards may pay less or not buy them at all",
+            "Dec 14–15, 2026",
+            R.drawable.metal_ewaste_low_grade,
+            "Boards with little gold on them: TV boards, printer boards, power supply boards, and other " +
+                "brown or low-chip boards from appliances and electronics. Mostly fiberglass and copper traces, " +
+                "so they pay pennies compared to phone and computer boards. Remove batteries, big heatsinks, " +
+                "transformers and steel brackets. At the low end they may not be worth shipping at all — a local " +
+                "yard that buys e-waste, if you can find one, may beat mail-in after shipping. Do NOT burn or " +
+                "acid-strip boards; the fumes and chemicals are toxic.",
+            "Not magnetic — the board itself won't stick to a magnet. Steel brackets, transformer cores and screws on it will.",
+            "Never grind or burn boards — toxic fumes and dust. No spark test for e-waste.",
+            "Pull copper transformers and heatsinks off power supply boards and sell those separately — they can be worth more than the board itself. Remove any lithium batteries first; they are a fire risk."
         )
     )
 
