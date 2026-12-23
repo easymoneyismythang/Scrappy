@@ -39,4 +39,4 @@ Calling opens the dialer. Directions and nearby-yard searches open an external m
 5. Make the public privacy policy match the final deployed behavior exactly.
 6. Complete every Play Console Data safety question; Google requires the form for closed/open/production tracks.
 
-Current version: 4.9.10 — fixes the launcher icon (copper robot hand now inside the app, adaptive + round icons) so the home screen no longer shows the default Android robot; includes everything from 4.9.9 (AdMob banner ad on Prices, Sure Power Inc (Jackson, GA) featured yard, aluminum prices, 31 metal categories with pictures (titanium and e-waste board prices added in 4.9.10), whole-vs-separated values, metal news, "Know your scrap" slogan).
+Current version: 4.9.11 — new launcher icon (Matt's copper robot hand OK sign, adaptive + round icons, black background); icon only, includes everything from 4.9.10 (YouTube breakdown buttons, yellow brass $2.03/lb, titanium, e-waste board prices, 31 metal categories with pictures, AdMob banner ad on Prices, Sure Power Inc (Jackson, GA) featured yard, aluminum prices, whole-vs-separated values, metal news, "Know your scrap" slogan).
