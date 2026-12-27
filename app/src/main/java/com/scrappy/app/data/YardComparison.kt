@@ -49,7 +49,7 @@ object YardComparison {
         val date = DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
             .withLocale(Locale.getDefault()).withZone(ZoneId.systemDefault())
         val best = options.mapNotNull { it.totals?.net }.maxOrNull()
-        return "Scrappy yard comparison\nSaved user quotes; estimated USD, not live offers.\n\n" +
+        return "Scrappie yard comparison\nSaved user quotes; estimated USD, not live offers.\n\n" +
             options.joinToString("\n\n") { o ->
                 val t = o.totals
                 o.yard + if (t == null) "\nIncomplete: missing quotes for ${o.missingGrades.joinToString()}. Not ranked." else

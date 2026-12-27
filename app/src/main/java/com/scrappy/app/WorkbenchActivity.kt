@@ -98,7 +98,7 @@ class WorkbenchActivity : AppCompatActivity() {
     }
     private fun share(text: String) { startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply {
         type="text/plain";putExtra(Intent.EXTRA_TEXT,text)
-    },"Share Scrappy report")) }
+    },"Share Scrappie report")) }
     private fun home() {
         val box=page("Earnings & Profit Tools","home")
         val s=store.snapshot()
@@ -109,7 +109,7 @@ class WorkbenchActivity : AppCompatActivity() {
         button(box,"Current load tools & quote review") { loadTools() }
         button(box,"Share complete ledger summary") {
             val snapshot=store.snapshot()
-            share("Scrappy ledger summary\n${snapshot.estimates.size} saved estimates\n${snapshot.sales.size} receipts\n"+
+            share("Scrappie ledger summary\n${snapshot.estimates.size} saved estimates\n${snapshot.sales.size} receipts\n"+
                 earningsText(SalesAnalytics.totals(snapshot.sales))+"\n\nCurrent load\n"+loadText(snapshot.draft))
         }
         if(store.canUndo()) button(box,"Undo last estimate or sale deletion") {
@@ -153,8 +153,8 @@ class WorkbenchActivity : AppCompatActivity() {
         label(box,scope+"\n\n"+earningsText(SalesAnalytics.totals(selected)))
         if(selected.isEmpty()) label(box,"No receipts match the applied filters.")
         else {
-            button(box,"Export matching receipts as CSV") { pendingCsv=ExportSnapshot(this).save(LedgerTools.csvForSpreadsheet(selected));export.launch("Scrappy-filtered-sales.csv") }
-            button(box,"Share matching earnings summary") { share("Scrappy earnings\n$scope\n${earningsText(SalesAnalytics.totals(selected))}\nUSD; recorded receipts only. Cash net excludes unentered costs and taxes. Modeled fuel is informational, already included only if entered in expenses.") }
+            button(box,"Export matching receipts as CSV") { pendingCsv=ExportSnapshot(this).save(LedgerTools.csvForSpreadsheet(selected));export.launch("Scrappie-filtered-sales.csv") }
+            button(box,"Share matching earnings summary") { share("Scrappie earnings\n$scope\n${earningsText(SalesAnalytics.totals(selected))}\nUSD; recorded receipts only. Cash net excludes unentered costs and taxes. Modeled fuel is informational, already included only if entered in expenses.") }
         }
         SalePeriod.values().forEach { period ->
             label(box,"${period.name.lowercase().replaceFirstChar { it.uppercase() }} totals",20f)
@@ -196,7 +196,7 @@ class WorkbenchActivity : AppCompatActivity() {
             val scenario=ProfitPlanner.scenario(d,number(price,-100.0,100.0),number(fuel),number(miles))
             val t=TripLedger.totals(scenario);val goals=ProfitPlanner.targets(scenario,number(target,max=1_000_000_000_000.0))
             val used=ProfitPlanner.capacity(scenario,number(capacity,0.0001,10_000_000.0))
-            preview="Scrappy hypothetical scenario\nGross: ${money(t.gross)} • Net: ${money(t.net)}\nNet change: ${money(t.net-TripLedger.totals(d).net)}\n"+
+            preview="Scrappie hypothetical scenario\nGross: ${money(t.gross)} • Net: ${money(t.net)}\nNet change: ${money(t.net-TripLedger.totals(d).net)}\n"+
                 "Target net: ${money(number(target,max=1_000_000_000_000.0))}\nRequired payout: ${money(goals.requiredPayout)}\nRequired average USD/lb: ${optional(goals.averagePrice,true)}\n"+
                 "Required weight at scenario mix/price: ${optional(goals.requiredPounds)} lb\nMaximum round-trip miles at fixed labor/fees: ${optional(goals.maxRoundTripMiles)}\n"+
                 "Load/capacity: ${amount(used)}%${if(used>100) " • OVER ENTERED CAPACITY" else ""}\nPrice change: ${amount(number(price,-100.0,100.0))}%\nFuel USD/gallon: ${amount(number(fuel))}\nRound-trip miles: ${amount(number(miles))}\n"+
@@ -267,7 +267,7 @@ class WorkbenchActivity : AppCompatActivity() {
             button(box,"Sort rows by metal name") { store.saveDraft(LedgerTools.sorted(d));loadTools() }
         }
         button(box,"Clear trip costs") { confirm("Reset miles, fuel price, travel labor and fees? Vehicle MPG returns to 20.") { store.saveDraft(LedgerTools.clearCosts(d));loadTools() } }
-        button(box,"Share current applied load") { share("Scrappy current load\n${loadText(d)}") }
+        button(box,"Share current applied load") { share("Scrappie current load\n${loadText(d)}") }
         button(box,"Tools home") { home() }
     }
 }

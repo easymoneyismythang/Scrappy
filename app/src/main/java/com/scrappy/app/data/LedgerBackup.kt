@@ -29,7 +29,7 @@ object LedgerBackup {
     fun decode(raw: String): LedgerSnapshot {
         require(raw.toByteArray(Charsets.UTF_8).size <= MAX_BYTES) { "Backup is too large" }
         val o = JSONObject(raw)
-        require(o.getString("format") == "scrappy-ledger" && o.get("version") == 1) { "Unsupported Scrappy backup" }
+        require(o.getString("format") == "scrappy-ledger" && o.get("version") == 1) { "Unsupported Scrappie backup" }
         val estimates = o.getJSONArray("estimates")
         val sales = o.getJSONArray("sales")
         require(estimates.length() <= TripLedger.MAX_RECORDS && sales.length() <= TripLedger.MAX_RECORDS) { "Backup exceeds record capacity" }

@@ -61,4 +61,4 @@ Install the separately supplied Scrappy-v4.9.6-permission-recovery-preview.apk, 
 
 Do not claim Play Store readiness until these gates are complete.
 
-Current version: 4.9.12 — launcher icon hand shrunk so whole hand shows in phone circle (Matt approved 2026-12-27); icon only, includes everything from 4.9.11 (YouTube breakdown buttons, yellow brass $2.03/lb, titanium, e-waste board prices, 31 metal categories with pictures, AdMob banner ad on Prices, Sure Power Inc (Jackson, GA) featured yard, aluminum prices, whole-vs-separated values, metal news, "Know your scrap" slogan).
+Current version: 4.9.13 — launcher icon hand shrunk so whole hand shows in phone circle (Matt approved 2026-12-27); icon only, includes everything from 4.9.11 (YouTube breakdown buttons, yellow brass $2.03/lb, titanium, e-waste board prices, 31 metal categories with pictures, AdMob banner ad on Prices, Sure Power Inc (Jackson, GA) featured yard, aluminum prices, whole-vs-separated values, metal news, "Know your scrap" slogan).

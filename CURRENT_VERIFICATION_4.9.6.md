@@ -32,4 +32,4 @@ AI_ENDPOINT and AI_PRIVACY_URL remain empty in this Preview. No live Gemini requ
 
 Current evidence: verification/permission-build-2026-10-16/ and verification/permission-recovery-2026-10-16/. See ANDROID_PERMISSION_BUILD_2026-10-16.md for APK hash and phone acceptance steps.
 
-Current version: 4.9.12 — launcher icon hand shrunk so whole hand shows in phone circle (Matt approved 2026-12-27); icon only, includes everything from 4.9.11 (YouTube breakdown buttons, yellow brass $2.03/lb, titanium, e-waste board prices, 31 metal categories with pictures, AdMob banner ad on Prices, Sure Power Inc (Jackson, GA) featured yard, aluminum prices, whole-vs-separated values, metal news, "Know your scrap" slogan).
+Current version: 4.9.13 — launcher icon hand shrunk so whole hand shows in phone circle (Matt approved 2026-12-27); icon only, includes everything from 4.9.11 (YouTube breakdown buttons, yellow brass $2.03/lb, titanium, e-waste board prices, 31 metal categories with pictures, AdMob banner ad on Prices, Sure Power Inc (Jackson, GA) featured yard, aluminum prices, whole-vs-separated values, metal news, "Know your scrap" slogan).

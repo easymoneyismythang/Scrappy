@@ -41,7 +41,7 @@ class RadarActivity : AppCompatActivity() {
         }
         root.addView(web,LinearLayout.LayoutParams(-1,0,1f))
         root.addView(Button(this).apply{text="Retry / Refresh";setOnClickListener{pageFailed=false;status.text="Loading radar…";web.reload()}})
-        root.addView(Button(this).apply{text="Back to Scrappy";setOnClickListener{finish()}})
+        root.addView(Button(this).apply{text="Back to Scrappie";setOnClickListener{finish()}})
         setContentView(root)
         applyScreenInsets(root)
         val place=Prefs(this).weatherPlace()

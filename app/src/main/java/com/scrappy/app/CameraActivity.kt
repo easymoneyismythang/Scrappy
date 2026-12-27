@@ -447,7 +447,7 @@ class CameraActivity : AppCompatActivity() {
         if(!configured) { status("AI service is not configured in this test build. Use the identification helper. Photos stay on this device.");return }
         val photo=lastPhoto ?: return
         consentDialog=AlertDialog.Builder(this).setTitle("Send this photo for AI analysis?")
-            .setMessage("A resized copy of this photo will be sent to Scrappy's service and Google Gemini to suggest a metal group. The copy excludes photo metadata; anything visible in the picture remains. Scrappy's supplied server does not save photos. Google handles data under the service account's terms. AI can be wrong and cannot verify alloy, grade or value. Avoid faces, plates and private information.")
+            .setMessage("A resized copy of this photo will be sent to Scrappie's service and Google Gemini to suggest a metal group. The copy excludes photo metadata; anything visible in the picture remains. Scrappie's supplied server does not save photos. Google handles data under the service account's terms. AI can be wrong and cannot verify alloy, grade or value. Avoid faces, plates and private information.")
             .setNeutralButton("Privacy policy") { _,_ -> openExternal(Intent(Intent.ACTION_VIEW,Uri.parse(BuildConfig.AI_PRIVACY_URL))) }
             .setNegativeButton("Keep photo local",null)
             .setPositiveButton("Send and analyze") { _,_ ->

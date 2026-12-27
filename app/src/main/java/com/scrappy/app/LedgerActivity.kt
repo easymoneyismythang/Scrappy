@@ -82,7 +82,7 @@ class LedgerActivity : AppCompatActivity() {
         label(box,"Save a JSON file to recover your current load, saved estimates and sale receipts on another phone. Keep it somewhere you can find later. Backups contain financial information and yard names; they are not encrypted. Photos, contacts, price quotes and settings are not included.")
         button(box,"Export ledger backup") {
             pendingBackup = ExportSnapshot(this).save(LedgerBackup.encode(store.snapshot()))
-            backupExport.launch("Scrappy-ledger-backup.json")
+            backupExport.launch("Scrappie-ledger-backup.json")
         }
         button(box,"Choose backup to restore") { backupImport.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }
         if(store.hasImportCheckpoint()) button(box,"Recover ledger from before last import") {
@@ -96,7 +96,7 @@ class LedgerActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState);store=LedgerStore(this);prefs=Prefs(this)
         pendingCsv=savedInstanceState?.getString("pendingCsv")
         pendingBackup=savedInstanceState?.getString("pendingBackup")
-        val recovery=page("Scrappy Loads & Sales");button(recovery,"Back to home") { finish() }
+        val recovery=page("Scrappie Loads & Sales");button(recovery,"Back to home") { finish() }
         guarded { draft=store.draft();showDraft() }
     }
     override fun onSaveInstanceState(outState: Bundle) { outState.putString("pendingCsv",pendingCsv);outState.putString("pendingBackup",pendingBackup);super.onSaveInstanceState(outState) }
@@ -229,7 +229,7 @@ class LedgerActivity : AppCompatActivity() {
             label(box,"${e.name} • ${date(e.savedAt)}\n${report(e.draft)}")
             button(box,"Reopen ${e.name}") { confirm("Replace the current draft with this saved estimate? Original quote snapshots will be kept.") { saveDraft(e.draft);showDraft() } }
             button(box,"Record sale for ${e.name}") { showReceipt(e) }
-            button(box,"Share ${e.name}") { share("Scrappy estimate: ${e.name}\nSaved ${date(e.savedAt)}\n${report(e.draft)}") }
+            button(box,"Share ${e.name}") { share("Scrappie estimate: ${e.name}\nSaved ${date(e.savedAt)}\n${report(e.draft)}") }
             button(box,"Rename ${e.name}") {
                 val edit=EditText(this).apply { setText(e.name);filters=arrayOf(android.text.InputFilter.LengthFilter(120)) }
                 AlertDialog.Builder(this).setTitle("Rename estimate").setView(edit).setPositiveButton("Save") { _,_ -> guarded {
@@ -314,11 +314,11 @@ class LedgerActivity : AppCompatActivity() {
         summary("All recorded sales",sales)
         label(box,"Cash net is payout minus entered cash expenses. The labor adjustment uses the original estimate's travel labor; do not include labor again in cash expenses. These figures exclude unentered costs and taxes.")
         if(sales.isEmpty()) label(box,"Record a sale from a saved estimate to begin.")
-        else button(box,"Export all sale records as CSV") { pendingCsv=ExportSnapshot(this).save(LedgerTools.csvForSpreadsheet(sales));export.launch("Scrappy-sales.csv") }
+        else button(box,"Export all sale records as CSV") { pendingCsv=ExportSnapshot(this).save(LedgerTools.csvForSpreadsheet(sales));export.launch("Scrappie-sales.csv") }
         sales.forEach { s ->
             label(box,"${s.yard} • ${date(s.soldAt)}\nMiles: ${amount(s.roundTripMiles)} • Modeled fuel: ${money(s.modeledFuel)}\nPayout: ${money(s.actualPayout)} • Expenses: ${money(s.cashExpenses)}\nCash net: ${money(s.cashNet)}\nAfter estimated labor: ${money(s.afterLabor)}\nPayout vs estimate: ${money(s.payoutDifference)}")
             button(box,"Correct receipt") { editSale(s) }
-            button(box,"Share receipt") { share("Scrappy sale receipt ${s.id}\n${s.yard} • ${date(s.soldAt)}\nPayout ${money(s.actualPayout)} • Expenses ${money(s.cashExpenses)}\nCash net ${money(s.cashNet)} • After estimated labor ${money(s.afterLabor)}\nMiles ${amount(s.roundTripMiles)} • Modeled fuel ${money(s.modeledFuel)}\nEstimated gross ${money(s.estimatedGross)} • Difference ${money(s.payoutDifference)}\nUSD. Cash net excludes unentered costs and taxes; modeled fuel is informational.") }
+            button(box,"Share receipt") { share("Scrappie sale receipt ${s.id}\n${s.yard} • ${date(s.soldAt)}\nPayout ${money(s.actualPayout)} • Expenses ${money(s.cashExpenses)}\nCash net ${money(s.cashNet)} • After estimated labor ${money(s.afterLabor)}\nMiles ${amount(s.roundTripMiles)} • Modeled fuel ${money(s.modeledFuel)}\nEstimated gross ${money(s.estimatedGross)} • Difference ${money(s.payoutDifference)}\nUSD. Cash net excludes unentered costs and taxes; modeled fuel is informational.") }
             button(box,"Delete sale record") { confirm("Delete this ${money(s.actualPayout)} receipt from ${s.yard}? Export first if you need a copy.") { store.removeSale(s.id);showSales() } }
         }
         button(box,"Saved estimates") { showEstimates() };button(box,"Current load") { showDraft() }
@@ -326,6 +326,6 @@ class LedgerActivity : AppCompatActivity() {
     private fun share(value: String) {
         startActivity(android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).apply {
             type="text/plain";putExtra(android.content.Intent.EXTRA_TEXT,value)
-        },"Share Scrappy estimate"))
+        },"Share Scrappie estimate"))
     }
 }

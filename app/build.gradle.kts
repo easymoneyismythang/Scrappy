@@ -7,11 +7,11 @@ android {
     compileSdk = 36
     defaultConfig {
         applicationId = "com.scrappy.app"
-        manifestPlaceholders["scrappyLabel"] = "Scrappy"
+        manifestPlaceholders["scrappyLabel"] = "Scrappie"
         minSdk = 26
         targetSdk = 36
-        versionCode = 61
-        versionName = "4.9.12"
+        versionCode = 62
+        versionName = "4.9.13"
         val aiEndpoint=providers.gradleProperty("scrappyAiEndpoint").orElse("").get()
         buildConfigField("String", "AI_ENDPOINT", "\"" + aiEndpoint.replace("\\", "\\\\").replace("\"", "\\\"") + "\"")
         val aiPrivacyUrl=providers.gradleProperty("scrappyAiPrivacyUrl").orElse("").get()
@@ -39,12 +39,12 @@ android {
     buildTypes {
         debug {
             applicationIdSuffix = ".preview"
-            manifestPlaceholders["scrappyLabel"] = "Scrappy Preview"
+            manifestPlaceholders["scrappyLabel"] = "Scrappie Preview"
         }
         create("cameraTest") {
             initWith(getByName("debug"))
             applicationIdSuffix = ".cameratest"
-            manifestPlaceholders["scrappyLabel"] = "Scrappy Camera Test"
+            manifestPlaceholders["scrappyLabel"] = "Scrappie Camera Test"
             matchingFallbacks += listOf("debug")
         }
         release {

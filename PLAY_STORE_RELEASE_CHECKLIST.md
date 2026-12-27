@@ -35,4 +35,4 @@ New Android phone apps and updates must target Android 16 / API 36. Scrappy does
 
 No signed AAB, physical-device acceptance result, Play Console form submission, or Google approval is claimed by this source package.
 
-Current version: 4.9.12 — launcher icon hand shrunk so whole hand shows in phone circle (Matt approved 2026-12-27); icon only, includes everything from 4.9.11 (YouTube breakdown buttons, yellow brass $2.03/lb, titanium, e-waste board prices, 31 metal categories with pictures, AdMob banner ad on Prices, Sure Power Inc (Jackson, GA) featured yard, aluminum prices, whole-vs-separated values, metal news, "Know your scrap" slogan).
+Current version: 4.9.13 — launcher icon hand shrunk so whole hand shows in phone circle (Matt approved 2026-12-27); icon only, includes everything from 4.9.11 (YouTube breakdown buttons, yellow brass $2.03/lb, titanium, e-waste board prices, 31 metal categories with pictures, AdMob banner ad on Prices, Sure Power Inc (Jackson, GA) featured yard, aluminum prices, whole-vs-separated values, metal news, "Know your scrap" slogan).
