@@ -33,4 +33,4 @@ Still required: Android verification as detailed in IMPLEMENTATION_STATUS.md; ph
 
 For installation and safe data transfer, read INSTALL_TEST_BUILD.md. Preview starts with separate local storage and does not replace the older app.
 
-Current version: 4.9.11 — new launcher icon (Matt's copper robot hand OK sign, adaptive + round icons, black background); icon only, includes everything from 4.9.10 (YouTube breakdown buttons, yellow brass $2.03/lb, titanium, e-waste board prices, 31 metal categories with pictures, AdMob banner ad on Prices, Sure Power Inc (Jackson, GA) featured yard, aluminum prices, whole-vs-separated values, metal news, "Know your scrap" slogan).
+Current version: 4.9.12 — launcher icon hand shrunk so whole hand shows in phone circle (Matt approved 2026-12-27); icon only, includes everything from 4.9.11 (YouTube breakdown buttons, yellow brass $2.03/lb, titanium, e-waste board prices, 31 metal categories with pictures, AdMob banner ad on Prices, Sure Power Inc (Jackson, GA) featured yard, aluminum prices, whole-vs-separated values, metal news, "Know your scrap" slogan).
